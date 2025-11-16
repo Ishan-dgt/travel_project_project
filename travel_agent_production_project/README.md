@@ -1,51 +1,112 @@
-# Travel Planning Agent — Capstone Project
+✈️ Travel Planning Multi-Agent System
+AI-Powered Trip Planner using FastAPI, Streamlit, and Real APIs
+<p align="center"> <img src="https://img.shields.io/badge/Framework-FastAPI-009485?style=for-the-badge&logo=fastapi"> <img src="https://img.shields.io/badge/UI-Streamlit-ff4b4b?style=for-the-badge&logo=streamlit"> <img src="https://img.shields.io/badge/Language-Python-3670A0?style=for-the-badge&logo=python"> <img src="https://img.shields.io/badge/AI-Agents-blueviolet?style=for-the-badge&logo=ai"> </p>
+📑 Table of Contents
 
-**Author:** Ishan Dasgupta
+📌 Problem Statement
 
----
+🤖 Why Agents?
 
-## Problem Statement
-Modern trip planning requires users to search multiple platforms (flights, hotels, attractions, weather) and manually combine results to make decisions. This is time-consuming, error-prone, and difficult for travellers who have constraints (budget, duration, accessibility, preferences). The Travel Planning Agent solves this by aggregating search results from multiple APIs, applying simple ranking and business rules, and returning concise itineraries that match user requirements. This reduces planning time, helps users compare options side-by-side, and enables a more personalized travel experience.
+🏗️ Project Architecture
 
-Why this is important:
-- Saves time by centralizing search across providers.
-- Helps users make better trade-offs (price vs. duration vs. comfort).
-- Enables quick iteration (e.g., “show cheaper options” or “filter for hotels near city center”).
-- Useful for students, solo travellers, and small travel agencies who want a low-cost planning assistant.
+🧠 Multi-Agent System
 
----
+🎥 Demo
 
-## Why agents?
-Agents are the right solution because they can **orchestrate multiple tools and APIs**, maintain conversational context, and execute multi-step workflows automatically:
-- **Tool orchestration:** Agent coordinates flight, hotel, POI and weather connectors and merges results.
-- **Context & memory:** Keeps short-term session memory (preferences, previous searches) so follow-up questions are meaningful.
-- **Decision logic:** Agents can apply business rules and multi-criteria scoring to present ranked options.
-- **Extensibility:** New tools (train search, car rentals, booking partners) can be added as additional skills to the agent without changing the UI.
+🛠️ Tech Stack
 
-An agent provides the glue between user intent and multiple specialized services and is therefore the natural architectural pattern for this problem.
+📊 UML Diagrams
 
----
+🔮 Future Improvements
 
-## What you created — Overall architecture
-High-level components:
+📌 Problem Statement
 
-1. **Frontend (Streamlit)**  
-   - Simple UI for inputting origin, destination, dates, budget and viewing results.
-   - Presents flights, hotels, POIs, and weather in readable cards.
+Planning a trip requires switching between multiple platforms — flights, hotels, weather, POIs — making the process slow and confusing.
 
-2. **Backend (FastAPI)**  
-   - Orchestrator / Travel Agent: receives requests, invokes connectors, aggregates and ranks results.
-   - Routers/API endpoints for flights, hotels, weather, POI, and a single `/plan-trip` endpoint.
+Goal: Build a unified AI agent system that automates the entire travel planning workflow.
 
-3. **Connectors (tool/agents)**  
-   - `flights_api.py`, `hotels_api.py`, `weather_api.py`, `poi_api.py` — each abstracts an external provider (Amadeus/Tequila, Booking/RapidAPI, OpenWeather, Google Places).
-   - Each connector returns normalized JSON so the orchestrator can combine them easily.
+🤖 Why Agents?
 
-4. **Cache & Logging**  
-   - Simple in-memory caching (TTLCache) to reduce API calls and speed responses during a session.
-   - Central logging for observability.
+AI Agents are perfect because they:
 
-5. **Config & Secrets**  
-   - `.env` for API keys. Connectors detect missing keys and fall back to mock/sample responses for offline demos.
+Autonomously perform tasks
 
-Diagram (simplified):
+Collaborate with each other (multi-agent workflow)
+
+Integrate APIs
+
+Reduce manual work
+
+Provide accurate, personalized travel plans
+
+This system uses 4 cooperating agents:
+
+✈️ Flight Agent
+
+🏨 Hotel Agent
+
+☁️ Weather Agent
+
+📍 POI (Places) Agent
+
+🏗️ Project Architecture
+┌──────────────────────────────┐
+│          Streamlit UI        │
+└───────────────┬──────────────┘
+                │ API Calls  
+┌───────────────▼──────────────┐
+│          FastAPI Backend     │
+└───────┬─────────┬────────────┘
+        │         │
+┌───────▼───┐ ┌───▼────────────┐
+│   Agents   │ │ External APIs  │
+└────────────┘ └────────────────┘
+
+🧠 Multi-Agent System
+Agent	Responsibility
+✈️ Flight Agent	Search flights, prices, routes
+🏨 Hotel Agent	Get hotel availability + pricing
+☁️ Weather Agent	Fetch real-time weather info
+📌 POI Agent	Popular places, attractions
+
+Each agent provides structured data → compiled into a final travel plan.
+
+🎥 Demo
+
+Add screenshots or GIF here (Streamlit UI).
+
+🛠️ Tech Stack
+Layer	Technology
+Backend	FastAPI
+Frontend	Streamlit
+Agents	Python multi-agent architecture
+Data	API integrations (Flight, Hotel, Weather, POI)
+Storage	Local cache
+Logging	Python Logging
+Docs	UML Diagrams
+📊 UML Diagrams
+
+All diagrams are generated and included below.
+
+📁 Flight Booking System
+🟦 Use Case Diagram
+
+🟩 Activity Diagram
+
+🟨 Component Diagram
+
+🟧 Sequence Diagram
+
+🔮 Future Improvements
+
+If I had more time, I would:
+
+Integrate real flight booking (Amadeus / Skyscanner API)
+
+Add itinerary export (PDF, email)
+
+Build a chatbot-style interface
+
+Add travel budget optimization
+
+Add currency conversion + maps integration
